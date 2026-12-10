@@ -38,7 +38,6 @@ A team of AI agents speeds up the development ~100x times. To prevent the slop, 
 - **Decisions.** Every call is written down with its reason and what was rejected. [`docs/decisions-sample.md`](docs/decisions-sample.md)
 - **Rules held by tools.** A rule broken twice becomes a test, a compiler ban or a commit hook. [`.githooks/`](.githooks/)
 - **Shape before code.** Before an agent changes the data, it writes the call sites and two different designs. [`skills/invoked/architect/`](skills/invoked/architect/SKILL.md)
-- **Least code.** Builders are told to write the least code that passes, and reviewers return cuts that are tested before they merge. [`docs/specs/simplicity.md`](docs/specs/simplicity.md)
 
 ## How design works
 
@@ -56,7 +55,6 @@ docs/
   workflow.md                 model roles, review tiers, decision packets
   decisions-sample.md         10 of the 93 decisions
   specs/design-pipeline.md    the staged design process
-  specs/simplicity.md         the least-code rule and the test that measured it
 design/rubrics/               the stage judge, HUD and star system rubrics
 skills/invoked/               architect (data shape first), git (commit format)
 .githooks/                    commit format, risk zone and fix-on-fix checks

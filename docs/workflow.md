@@ -85,9 +85,8 @@ The builder, the reviewer and the advisor each get a packet, not the session. In
 - the call sites
 - the two shapes from the `architect` sketch, when the builder is not the one to draw them
 - the paths of the files to read, and no others
-- on trial (D33), under Done means for a builder, the size paragraph from `docs/specs/simplicity.md`; for a reviewer, its cuts paragraph
 
-Keep it under 500 words plus the sketches. The orchestrator runs `game/tools/size.sh <base>` with the gates on every build and records the line. It is the output of steps 1 to 3 of `architect`, so it costs no extra work.
+Keep it under 500 words plus the sketches. It is the output of steps 1 to 3 of `architect`, so it costs no extra work.
 
 ### Contest packets
 
