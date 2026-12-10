@@ -80,22 +80,13 @@ These files point to others that aren't in this repo, so it doesn't build. It's 
 ## Screens
 
 <p>
-<img src="docs/media/vigil.jpg" width="49%" alt="Vigil">
-<img src="docs/media/cinder.jpg" width="49%" alt="Cinder">
-<img src="docs/media/port.jpg" width="49%" alt="Traffic around Tarrow Wharf">
-<img src="docs/media/arrival.jpg" width="49%" alt="Arriving at Tarrow">
-<img src="docs/media/rock-crystal.jpg" width="49%" alt="Mining a crystal rock, in progress">
-<img src="docs/media/rock-ice.jpg" width="49%" alt="Mining an ice rock, in progress">
+<img src="docs/media/hero-field.jpg" width="49%" alt="Mining in Tarrow's field">
+<img src="docs/media/dust-banks.jpg" width="49%" alt="Dust banks on the run from the wharf to the field">
+<img src="docs/media/basalt-world.jpg" width="49%" alt="A basalt world">
+<img src="docs/media/star-through-dust.jpg" width="49%" alt="The star through the dust">
 </p>
 
 <p align="center"><img src="docs/media/jump.gif" width="520" alt="Charge, the jump, and the arrival at Sellen"></p>
-
-The interface went through these steps before it was locked: a brief and principles, foundations and wireframes, three competing directions, then one token-based system.
-
-| Before | After |
-|---|---|
-| ![Docked market, before](docs/media/ui-docked-before.jpg) | ![Docked market, after](docs/media/ui-docked-after.jpg) |
-| ![Star map, before](docs/media/ui-map-before.jpg) | ![Star map, after](docs/media/ui-map-after.jpg) |
 
 ## License
 
