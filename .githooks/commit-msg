@@ -1,0 +1,61 @@
+#!/bin/sh
+# Checks the commit message format from skills/invoked/git/SKILL.md.
+# Merge, revert, fixup and squash messages pass unchecked.
+
+msg_file="$1"
+header=$(grep -v '^#' "$msg_file" | sed -n '1p')
+
+case "$header" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+
+fail() {
+  echo "commit-msg: $1" >&2
+  echo "  header: $header" >&2
+  echo "  format: skills/invoked/git/SKILL.md" >&2
+  exit 1
+}
+
+echo "$header" | grep -Eq '^(feat|fix|refactor|perf|test|docs|chore|content)\([a-z0-9][a-z0-9/-]*\)!?: [^ ].*[^.]$' \
+  || fail "header must be 'type(scope): summary' with type feat, fix, refactor, perf, test, docs, chore or content, a lowercase scope, and no trailing period"
+
+body=$(grep -v '^#' "$msg_file")
+echo "$body" | grep -Eq '^Zone: [1-4]$' || fail "missing a 'Zone: <1-4>' trailer line"
+echo "$body" | grep -Eq '^Confidence: [0-9]{1,3}%' || fail "missing a 'Confidence: <0-100>%' trailer line"
+# An amend replaces HEAD, so it compares against the parent; git tells the hook nothing,
+# so read the git command that started it.
+amend=""
+ps -o args= -p "$PPID" | grep -q -- "--amend" && amend="--amend"
+top=$(git rev-parse --show-toplevel)
+
+# The review and the push check both trust the trailer, so it may not sit below the zone of
+# the paths the commit touches.
+declared=$(echo "$body" | sed -n 's/^Zone: \([1-4]\)$/\1/p' | sed -n '1p')
+touched=$(python3 -I "$top/.githooks/zone_of.py" "$top" $amend)
+if [ -n "$touched" ] && [ "${touched%% *}" -gt "$declared" ]; then
+  fail "'Zone: $declared' is below ${touched#* }, which the AGENTS.md table puts in Zone ${touched%% *}"
+fi
+
+# A fix that mostly rewrites lines another recent fix wrote is a fix-on-fix: say what the
+# earlier fix assumed wrong (bug-fix skill section 6) before patching it again. When that
+# earlier fix was a fix-on-fix too, patching has failed twice and the piece needs a redesign.
+case "$header" in
+  fix\(*)
+    chain=$(python3 -I "$top/.githooks/fix_chain.py" "$top" $amend)
+    case "$chain" in
+      "") ;;
+      "second link: "*)
+        if ! echo "$body" | grep -Eq '^Redesign: .{20,}'; then
+          echo "commit-msg: third fix in a row on the same lines: ${chain#second link: }" >&2
+          echo "  stop patching: redesign the piece (skills/invoked/architect), then add a 'Redesign: <the shape that changed>' line" >&2
+          exit 1
+        fi ;;
+      *)
+        if ! echo "$body" | grep -Eq '^Chain: .{20,}'; then
+          echo "commit-msg: this fix rewrites lines of a recent fix: $chain" >&2
+          echo "  add a 'Chain: <what the earlier fix assumed wrong>' line, or redesign (skills/invoked/bug-fix section 6)" >&2
+          exit 1
+        fi ;;
+    esac ;;
+esac
+exit 0
